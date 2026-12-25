@@ -18,7 +18,7 @@ Website kursus Bahasa Inggris — landing page publik + panel admin untuk kelola
 
 ## Stack
 
-Sama seperti KarirKu: Next.js 15 + TypeScript + Tailwind, Prisma + PostgreSQL, Vercel Blob untuk file, auth custom JWT (jose) + bcrypt.
+
 
 ## Setup Lokal
 
