@@ -1,74 +1,44 @@
 # EnglishKu
 
-Website kursus Bahasa Inggris — landing page publik + panel admin untuk kelola produk kursus (Speaking, Listening, Vocabulary, dst), harga, pamflet, dan status Draft/Publish. Dibangun dengan Next.js 15 (App Router), Prisma, PostgreSQL, dan Vercel Blob.
+![EnglishKu](docs/gambar/sampul.jpg)
 
-## Fitur
+Website kursus bahasa Inggris. Pengunjung mencari kelas dan mendaftar lewat WhatsApp, sedangkan pemilik mengatur kelas, harga, dan pamflet sendiri tanpa menyentuh kode.
 
-**Publik**
-- Landing page hijau-putih profesional dengan statistik, kategori program, program populer
-- Halaman semua program kursus + filter (kategori, level, pencarian)
-- Detail program lengkap: deskripsi, fitur, harga (dengan diskon jika ada), pamflet
-- Tombol "Daftar via WhatsApp" — otomatis terisi pesan template, nomor WA diambil dari Pengaturan
+**[Buka websitenya](https://englishcourse-two.vercel.app)**
 
-**Admin** (login di `/admin/login`, akun dibuat lewat seed — tidak ada pendaftaran publik)
-- Dashboard: statistik produk, grafik tren 6 bulan terakhir, gauge persentase publish
-- Tambah Produk: form lengkap + upload pamflet, simpan sebagai **Draft** atau langsung **Publikasikan**
-- Kelola Produk: tabel cari/filter status, toggle cepat Draft↔Publish, edit, hapus
-- Pengaturan: ubah nomor WhatsApp, nama brand, tagline, statistik landing page, info kontak — tanpa perlu deploy ulang
+| | |
+| --- | --- |
+| **Peran** | Full-stack dan UI/UX |
+| **Teknologi** | Next.js 15, TypeScript, Prisma, PostgreSQL, Tailwind CSS |
+| **Tahun** | 2026 |
 
-## Stack
+## Yang bisa dilakukan
 
+**Pengunjung**
+- Mencari kelas menurut kategori, tingkat, atau kata kunci.
+- Melihat isi kelas, harga, dan pamfletnya.
+- Mendaftar lewat WhatsApp dengan pesan yang sudah terisi.
 
+**Admin**
+- Menambah kelas, menyimpannya sebagai draf, atau langsung menerbitkannya.
+- Mengubah nomor WhatsApp, nama, dan isi halaman depan dari menu Pengaturan.
+- Melihat ringkasan dan grafik enam bulan terakhir.
 
-## Setup Lokal
+## Menjalankan di laptop
+
+Butuh Node.js dan PostgreSQL.
 
 ```bash
 npm install
-cp .env.example .env
-```
-
-Isi `.env`:
-```
-DATABASE_URL="postgres://...?sslmode=require"
-DATABASE_URL_UNPOOLED="postgres://...?sslmode=require"
-AUTH_SECRET="<hasil openssl rand -base64 32>"
-BLOB_READ_WRITE_TOKEN=""
-```
-
-Lalu:
-```bash
-npx prisma generate
+cp .env.example .env   # lalu isi DATABASE_URL dan AUTH_SECRET
 npx prisma db push
 npm run seed
 npm run dev
 ```
 
-Login admin setelah seed: **admin@englishku.com** / **admin123** — segera ganti password/email lewat database setelah live, atau buat akun baru manual lalu hapus yang lama.
+Susunan folder dan cara memasangnya online ada di [docs/PANDUAN.md](docs/PANDUAN.md).
 
-## Deploy ke Vercel
+## Pembuat
 
-Langkah sama persis seperti KarirKu:
-
-1. Push ke GitHub, import project di Vercel.
-2. Tab **Storage** → buat **Postgres** → connect ke project → env var `DATABASE_URL` & `DATABASE_URL_UNPOOLED` otomatis terisi (skema project ini sudah pakai nama itu, tidak perlu diubah).
-3. Tab **Storage** → buat **Blob** → connect ke project → `BLOB_READ_WRITE_TOKEN` otomatis terisi.
-4. Set `AUTH_SECRET` manual (generate string acak).
-5. Setelah deploy pertama sukses, jalankan migrasi:
-   ```bash
-   npx prisma db push
-   npm run seed
-   ```
-   (jalankan dari lokal setelah `vercel env pull .env`, atau lewat koneksi DB production langsung)
-6. **Penting:** setelah login pertama kali di `/admin/login`, langsung buka **Pengaturan** dan ganti nomor WhatsApp ke nomor asli — nomor default di seed cuma placeholder.
-
-## Struktur Folder
-
-```
-prisma/schema.prisma            # schema database
-src/lib/                        # prisma client, auth, kategori, utils, siteConfig
-src/middleware.ts                # proteksi route /admin (kecuali /admin/login)
-src/app/(public pages)/          # landing, program, program/[id]
-src/app/admin/login/             # login (tanpa sidebar)
-src/app/admin/(panel)/           # dashboard, produk, pengaturan (dengan sidebar admin)
-src/components/                  # form, card, sidebar, chart, dll
-```
+Ringga Budi Utama, mahasiswa D-IV Teknik Informatika Politeknik Negeri Malang.
+[Portofolio](https://ringgabudiutama.vercel.app) | [LinkedIn](https://www.linkedin.com/in/ringgabudiutama) | [Email](mailto:ringgabudiutama819@gmail.com)
